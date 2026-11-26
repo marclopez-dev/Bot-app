@@ -214,65 +214,6 @@ async function startBot() {
 
 
 
-      if (name.toLowerCase().startsWith(".mp3")) {
-
-    const musica = name.replace(/^\.mp3\s*/i, "").trim();
-
-    if (!musica) {
-        await sock.sendMessage(from, {
-            text: "❌ Escribe el nombre de una canción o una URL."
-        });
-        return;
-    }
-
-    try {
-
-        
-
-        const help = await axios.get(
-            "https://api.sventy.store/api/ytdl",
-            {
-                params: {
-                    text: musica
-                },
-                timeout: 30000
-            }
-        );
-
-        
-        const m = help.data?.data?.download;
-
-        if (!m) {
-            await sock.sendMessage(from, {
-                text: "❌ La API no devolvió un enlace de descarga."
-            });
-            return;
-        }
-
-        
-
-        const mpA = await axios.get(m, {
-            responseType: "arraybuffer",
-            timeout: 120000
-        });
-
-        await sock.sendMessage(from, {
-            audio: Buffer.from(mpA.data),
-            mimetype: "audio/mpeg"
-        });
-
-    } catch (b) {
-
-        
-
-        await sock.sendMessage(from, {
-            text: `❌ Error ${b.response?.status || ""}: ${b.response?.data?.message || b.message}`
-        });
-    }
-}
-
-
-
 //////////////////////////////////
 ///♾️descargar video
 //////////////////////////////////
